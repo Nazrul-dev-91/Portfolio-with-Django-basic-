@@ -1,0 +1,35 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand fw-bold text-uppercase d-flex align-items-center" href="{% url 'portfolio_home' %}">
+            <span class="fs-4 me-2">💼</span> Portfolio Terminal
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#portfolioNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="portfolioNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="{% url 'portfolio_home' %}">Showcase</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="{% url 'resume_view' %}">Curriculum Vitae</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="{% url 'contact' %}">Contact Page</a>
+                </li>
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="btn btn-warning btn-sm fw-bold px-3 mx-2 text-dark shadow-sm" href="{% url 'dashboard' %}">⚙ Master Board</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-danger btn-sm px-3" href="{% url 'logout' %}">Disconnect</a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light btn-sm px-4" href="{% url 'login' %}">Sign In</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

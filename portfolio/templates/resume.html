@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Resume/CV - Dynamic Curriculum Trace{% endblock %}
+{% block content %}
+<div class="container my-5">
+    <div class="card shadow p-5 bg-white rounded-4 border-0">
+        <div class="text-center border-bottom pb-4 mb-4">
+            <h1 class="fw-bold text-dark text-uppercase tracking-wide">{{ profile.name }}</h1>
+            <p class="text-primary fw-medium fs-5 mb-2">{{ profile.designation }}</p>
+            <div class="text-secondary small d-flex flex-wrap justify-content-center gap-3">
+                <span>📧 {{ profile.email }}</span>
+                <span>📱 {{ profile.phone }}</span>
+                <span>📍 {{ profile.address }}</span>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4 border-end">
+                <h5 class="fw-bold text-uppercase border-bottom pb-2 mb-3">Technical Capabilities</h5>
+                <ul class="list-group list-group-flush small">
+                    {% for skill in skills %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0">
+                            {{ skill.name }}
+                            <span class="badge bg-secondary font-monospace">{{ skill.proficiency }}%</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="col-md-8">
+                <h5 class="fw-bold text-uppercase border-bottom pb-2 mb-3">Professional Milestones</h5>
+                {% for exp in experiences %}
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h6 class="fw-bold text-dark mb-0">{{ exp.role }}</h6>
+                            <small class="text-muted font-monospace">{{ exp.start_date|date:"M Y" }} - {% if exp.end_date %}{{ exp.end_date|date:"M Y" }}{% else %}Present{% endif %}</small>
+                        </div>
+                        <div class="text-primary small mb-2">{{ exp.company_name }}</div>
+                        <p class="text-secondary small font-monospace bg-light p-2 rounded">{{ exp.description }}</p>
+                    </div>
+                {% endfor %}
+
+                <h5 class="fw-bold text-uppercase border-bottom pb-2 mb-3 mt-4">Educational Verification Matrix</h5>
+                {% for edu in education %}
+                    <div class="mb-3 p-2 border-start border-3 border-warning bg-light rounded-end">
+                        <div class="d-flex justify-content-between align-items-center small">
+                            <strong class="text-dark">{{ edu.degree }}</strong>
+                            <span class="font-monospace text-muted">Passing Year: {{ edu.passing_year }}</span>
+                        </div>
+                        <div class="text-secondary small d-flex justify-content-between">
+                            <span>{{ edu.institution }}</span>
+                            <span class="fw-semibold">Result: {{ edu.result }}</span>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

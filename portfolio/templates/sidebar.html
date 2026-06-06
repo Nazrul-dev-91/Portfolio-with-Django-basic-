@@ -1,0 +1,42 @@
+<div class="bg-dark text-white p-3 min-vh-100 shadow-lg position-sticky top-0">
+    <div class="text-center pb-3 mb-4 border-bottom border-secondary">
+        <h5 class="fw-bold mb-0 text-warning text-uppercase tracking-wide">Control Terminal</h5>
+        <small class="text-muted">Logged as: {{ user.username }}</small>
+    </div>
+    <ul class="nav nav-pills flex-column mb-auto gap-2">
+        <li class="nav-item">
+            <a href="{% url 'dashboard' %}" class="nav-link text-white active bg-secondary d-flex align-items-center gap-2">
+                <span>📊</span> Overview Control
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'add_skill' %}" class="nav-link text-white d-flex align-items-center gap-2 hover-bg">
+                <span>⚡</span> Register Skill Metric
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'add_project' %}" class="nav-link text-white d-flex align-items-center gap-2 hover-bg">
+                <span>🚀</span> Deploy New Project
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'add_experience' %}" class="nav-link text-white d-flex align-items-center gap-2 hover-bg">
+                <span>🏢</span> Record Corporate Nodes
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'add_education' %}" class="nav-link text-white d-flex align-items-center gap-2 hover-bg">
+                <span>🎓</span> Append Academic Path
+            </a>
+        </li>
+        <li class="pt-3 mt-3 border-top border-secondary">
+            <a href="{% url 'portfolio_home' %}" class="nav-link text-info d-flex align-items-center gap-2">
+                <span>🌐</span> Exit to Public View
+            </a>
+        </li>
+    </ul>
+</div>
+
+<style>
+    .hover-bg:hover { background-color: rgba(255,255,255,0.1); }
+</style>

@@ -1,0 +1,17 @@
+{% if messages %}
+    <div class="messages-container position-fixed top-0 end-0 p-4" style="z-index: 1080; max-width: 400px;">
+        {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show shadow-lg border-0" role="alert">
+                <div class="d-flex align-items-center">
+                    <span class="me-2">
+                        {% if message.tags == 'success' %}✅
+                        {% elif message.tags == 'error' %}🚨
+                        {% else %}ℹ️{% endif %}
+                    </span>
+                    <div>{{ message }}</div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
